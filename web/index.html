@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Hairstyle AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <div class="max-w-3xl mx-auto p-6 space-y-6">
+    <h1 class="text-2xl font-bold">Hairstyle AI</h1>
+
+    <!-- UPLOAD / ANALISIS -->
+    <div class="bg-white rounded-xl shadow p-4 space-y-4">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+        <div class="flex-1">
+          <label class="block text-sm font-medium mb-1">
+            Upload foto wajah (frontal, cahaya cukup)
+          </label>
+          <input id="file" type="file" accept="image/*"
+                 class="block text-sm" />
+        </div>
+
+        <button id="btnAnalyze" type="button"
+          class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed">
+          Analisis
+        </button>
+      </div>
+
+      <p id="status" class="text-sm text-slate-600">
+        Status: idle
+      </p>
+
+      <img id="preview"
+           class="rounded-lg max-h-64 object-contain hidden border border-slate-200"/>
+    </div>
+
+<!-- HASIL ANALISIS -->
+<div class="bg-white rounded-xl shadow p-4 space-y-4">
+  <div>
+    <h2 class="font-semibold text-lg mb-2">Hasil Analisis</h2>
+    <p class="text-sm"><b>Bentuk wajah:</b> <span id="faceShape">-</span></p>
+    <p class="text-sm"><b>Panjang rambut:</b> <span id="hairLength">-</span> <small id="hairLengthConf" class="text-slate-500"></small></p>
+    <p class="text-sm"><b>Jenis rambut:</b> <span id="hairType">-</span> <small id="hairTypeConf" class="text-slate-500"></small></p>
+  </div>
+
+  <div>
+    <h3 class="font-medium text-sm mb-2">Overlay (landmark & area rambut)</h3>
+    <img id="overlay" class="rounded-lg max-h-64 object-contain hidden border border-slate-200"/>
+  </div>
+</div>
+
+    <!-- REKOMENDASI STYLE -->
+    <div class="bg-white rounded-xl shadow p-4 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-semibold text-lg">Rekomendasi Gaya Rambut</h2>
+        <span id="recStatus" class="text-xs text-slate-500">Belum dianalisis</span>
+      </div>
+
+      <div id="recommendations" class="space-y-3 text-sm">
+        <!-- card style akan dimasukkan via JS -->
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+# ---- Python / FastAPI / training ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+.venv/
+venv/
+.envrc
+*.log
+
+# Torch/TensorFlow temp
+*.pt
+*.pth
+*.ckpt
+*.tfevents*
+
+
+
+# ---- Data & output ----
+dataset/
+dataset_splits/
+backend/media/
+outputs/
+runs/
+
+# Images/video sementara
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+
+# ---- Node/Web (kalau ada tooling) ----
+node_modules/
+dist/
+*.map
+
+# ---- Editor ----
+.vscode/
+.idea/
